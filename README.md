@@ -28,29 +28,72 @@ $skill-installer https://github.com/wonsub/ghost-mannequin/tree/main/skills/ghos
 
 </details>
 
-## 2. 사진 없이 바로 써 보기
+## 2. 입력별 결과 비교
 
-아래 문장으로 새 착장을 만들 수 있습니다. 색상과 소재, 소품을 바꿔 보세요.
+비교용 원본 이미지와 애니메이션은 이 예시를 위해 AI로 제작했습니다. 이미지를 누르면 원본 크기로 볼 수 있습니다.
+
+### 이미지에서 의상 추출
+
+<table>
+  <tr>
+    <th align="center">원본 이미지</th>
+    <th align="center">추출 결과 · 투명 PNG</th>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><a href="docs/image-source.png"><img src="docs/image-source.png" width="360" alt="붉은 가죽 재킷과 진청 데님을 입고 콘크리트 벽 앞에 선 인물"></a></td>
+    <td align="center" width="50%"><a href="docs/image-outfit.png"><img src="docs/image-outfit.png" width="360" alt="인물과 배경을 제거하고 재킷의 크림색 줄무늬와 청바지 밑단, 운동화를 살린 착장"></a></td>
+  </tr>
+</table>
+
+```text
+$ghost-mannequin 인물과 배경을 지워 줘. 붉은 재킷의 크림색 줄무늬와 청바지의 주름, 운동화의 방향은 원본대로 살려서 투명 PNG로 저장해 줘.
+```
+
+### 영상에서 한 장면의 의상 추출
+
+[3초 원본 영상 보기 · MP4](docs/walk-source.mp4)에서 **1초 지점**을 골랐습니다. 가운데 프레임과 오른쪽 결과에서 소매의 각도, 치맛자락, 부츠의 보폭을 비교해 보세요.
+
+<table>
+  <tr>
+    <th align="center">원본 영상 · 반복 미리보기</th>
+    <th align="center">선택한 프레임 · 00:01.000</th>
+    <th align="center">추출 결과 · 투명 PNG</th>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><a href="docs/walk-source.mp4"><img src="docs/walk-preview.gif" width="232" alt="노란 재킷과 남색 주름치마를 입은 캐릭터의 걷기 애니메이션"></a></td>
+    <td align="center" width="33%"><a href="docs/walk-frame.png"><img src="docs/walk-frame.png" width="232" alt="원본 영상 1초 지점에서 한쪽 발을 내디딘 캐릭터"></a></td>
+    <td align="center" width="33%"><a href="docs/walk-outfit.png"><img src="docs/walk-outfit.png" width="232" alt="같은 보폭을 유지한 노란 재킷과 넥타이, 주름치마, 스타킹, 버건디 부츠"></a></td>
+  </tr>
+</table>
+
+```text
+$ghost-mannequin 영상 1초 지점에서 노란 재킷을 입은 캐릭터의 의상만 추출해 줘. 원래 그림체와 걷는 자세를 유지하고 배경은 투명하게 해 줘.
+```
+
+### 글로 새 착장 만들기
+
+참고 이미지 없이 생성했습니다. 왼쪽은 이미지 생성 도구에 전달한 **영문 프롬프트 전문**입니다. 배경 옵션은 `transparent_background: true`로 설정했습니다.
+
+<table>
+  <tr>
+    <th align="left">실제 입력 프롬프트</th>
+    <th align="center">생성 결과 · 투명 PNG</th>
+  </tr>
+  <tr>
+    <td width="60%" valign="middle">One polished luxury catalog ghost mannequin product photo on a genuinely transparent background. A single complete, three-dimensional outfit, naturally worn by a completely invisible person. Portrait composition 2:3 with the whole outfit from the empty open collar to both entire boot soles, small clear breathing room all around. Exact styling: waist-length, rich petrol teal blue satin flight jacket, open front with ivory contrast piping, gathered cuffs, antique brass zipper details, utility zip pocket on the sleeve, layered over an ivory rib-knit mock neck top tucked into high-waisted deep charcoal straight cargo trousers with structured side patch pockets and a slim black webbing belt with a steel buckle. Chunky black lace-up combat boots emerging from the trouser hems. Natural relaxed contrapposto with slightly asymmetrical folds, both sleeves empty, arms away from the waist, shoulder-width stance, pure front view. Refined lifelike drape, crisp material texture, natural dimensional lighting. One connected, continuous silhouette. The hollow inner neck and the open empty cuffs show their fabric lining. Absolutely no head, neck, facial features, hair, skin, hands, person, mannequin parts, accessories outside the stated clothing, supports, hanger or separated pieces. No floor, environment, backdrop, shadow on backdrop, glow, text or logo. Isolated on true PNG alpha.</td>
+    <td width="40%" align="center" valign="middle"><a href="docs/text-example.png"><img src="docs/text-example.png" width="320" alt="청록색 새틴 항공 재킷, 아이보리 니트, 차콜 카고 팬츠와 검은 워커를 조합한 착장"></a></td>
+  </tr>
+</table>
+
+**한국어로 비슷한 착장 요청하기**
 
 ```text
 $ghost-mannequin 아이보리 파이핑이 있는 청록색 새틴 항공 재킷, 아이보리 니트, 차콜 카고 팬츠, 검은 워커로 한 벌 만들어 줘. 정면 전신이 보이는 투명 PNG로 저장해 줘.
 ```
 
-<p align="center">
-  <a href="docs/text-example.png"><img src="docs/text-example.png" width="260" alt="청록색 항공 재킷과 아이보리 니트, 차콜 카고 팬츠, 검은 워커를 조합한 투명인간 착장"></a>
-  <br>
-  <sub>글로 만든 예시 · 1024 × 1536 · 누르면 투명 PNG 원본이 열립니다.</sub>
-</p>
-
-## 3. 사진이나 영상에서 추출하기
+## 3. 더 많은 사용 예시
 
 원본을 첨부하거나 Codex가 읽을 수 있는 파일 경로를 알려 주세요. 여러 사람이 나온다면 위치나 옷 색으로 대상을 지정하세요.
-
-### 사진 · 캐릭터 이미지
-
-```text
-$ghost-mannequin 첨부 사진에서 인물과 배경, 손에 든 소품을 지워 줘. 장갑과 신발은 남기고 한 사람이 실제로 입은 것처럼 실루엣을 자연스럽게 이어 줘.
-```
 
 ### 영상 · 특정 장면과 인물
 

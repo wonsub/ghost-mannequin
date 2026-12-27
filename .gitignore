@@ -11,5 +11,10 @@ __pycache__/
 *.mkv
 *.webm
 !docs/text-example.png
+!docs/image-source.png
+!docs/image-outfit.png
+!docs/walk-source.mp4
+!docs/walk-frame.png
+!docs/walk-outfit.png
 .DS_Store
 Thumbs.db
