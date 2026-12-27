@@ -33,13 +33,13 @@ class SilhouetteChecks(unittest.TestCase):
 
 
 class ArchiveChecks(unittest.TestCase):
-    def unpack(self, root, names):
+    def unpack(self, root, names, *options):
         archive = root / "input.zip"
         with zipfile.ZipFile(archive, "w") as zf:
             for name in names:
                 zf.writestr(name, b"fixture")
         return subprocess.run(
-            [sys.executable, "-X", "utf8", SCRIPTS / "unpack_inputs.py", archive, root / "out"],
+            [sys.executable, "-X", "utf8", SCRIPTS / "unpack_inputs.py", archive, root / "out", *options],
             capture_output=True, check=False,
         )
 
@@ -53,6 +53,13 @@ class ArchiveChecks(unittest.TestCase):
             self.assertEqual(files, {names[0], names[-1]})
             self.assertNotEqual(self.unpack(root, ["next.png"]).returncode, 0)
             self.assertFalse((out / "next.png").exists())
+
+    def test_video_requires_explicit_option(self):
+        for options in ([], ["--include-videos"]):
+            with self.subTest(options=options), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                self.assertEqual(self.unpack(root, ["still.png", "장면.MP4"], *options).returncode, 0)
+                self.assertEqual((root / "out" / "장면.MP4").exists(), bool(options))
 
     def test_unsafe_paths_and_aliases_rejected_before_extraction(self):
         for name in ("../outside.png", "LOOK.PNG", "look.png/nested.png", "NUL.jpg"):
