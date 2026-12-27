@@ -1,0 +1,4 @@
+interface:
+  display_name: "투명인간 의상 추출"
+  short_description: "인물과 배경을 지우고 착용 실루엣을 살린 의상 PNG를 만듭니다"
+  default_prompt: "$ghost-mannequin 첨부한 사진이나 ZIP에서 인물과 배경을 지우고, 한 사람이 입은 듯 자연스럽게 이어지는 의상을 투명 PNG로 추출해 줘."
